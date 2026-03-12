@@ -66,15 +66,13 @@
 
 
 
-import React, { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
-
 const AdminDashboard = () => {
     const { user, logout } = useContext(AuthContext);
     const navigate = useNavigate();
-    const [isAdmin, setIsAdmin] = useState(null); // Start as null to prevent immediate logout
+    const [isAdmin] = useState(null); // Start as null to prevent immediate logout
 
     useEffect(() => {
         // Run once on mount
